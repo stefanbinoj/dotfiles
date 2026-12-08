@@ -1,13 +1,9 @@
 {
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.8.0",
   "defaultProvider": "openai-codex",
   "defaultThinkingLevel": "medium",
   "theme": "github-dark-default",
-  "packages": [
-    "npm:pi-powerline",
-    "npm:@plannotator/pi-extension",
-    "npm:@juicesharp/rpiv-btw"
-  ],
+  "packages": ["npm:pi-powerline", "npm:@plannotator/pi-extension"],
   "hideThinkingBlock": false,
   "hideToolOutput": true,
   "powerline": true,
@@ -23,7 +19,6 @@
   "treeFilterMode": "no-tools",
   "enableSkillCommands": true,
   "quietStartup": true,
-  "showCacheMissNotices": true,
   "collapseChangelog": true,
   "enableInstallTelemetry": false,
   "defaultProjectTrust": "always",
@@ -37,6 +32,25 @@
   },
   "deviceId": "330e932f-20ca-4c2b-b5e7-6a5b7fb14833",
   "enabledModels": [
-    "openai/gpt-6-luna"
-  ]
+    "openai/gpt-6-luna",
+    "openai-codex/gpt-6-luna",
+    "openai-codex/gpt-6.1-terra",
+    "openai-codex/gpt-6.2-sol"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-powerline\",\"scope\":\"user\"}": "0.11.3"
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "markdown": {
+    "mermaid": "final"
+  },
+  "fullscreenExitOutput": "resume-hint",
+  "fullscreenScrollbar": "auto",
+  "defaultTools": ["+codemode"]
 }
+

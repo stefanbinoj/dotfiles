@@ -1,3 +1,5 @@
+export PATH="$HOME/.local/bin:$PATH"
+
 DISABLE_UNTRACKED_FILES_DIRTY="true"
 HIST_STAMPS="dd/mm/yyyy"
 KEYTIMEOUT=1
@@ -54,6 +56,8 @@ alias vi=nvim
 alias lg=lazygit
 alias ld=lazydocker
 alias cat=bat
+
+# tmx .
 tmx() {
   if (( $# == 0 )); then
     "$HOME/.local/bin/tmux-sessionizer"
@@ -61,3 +65,4 @@ tmx() {
     TMUX_SESSION_NAME="${1:A}" "$HOME/.local/bin/tmux-sessionizer" "${1:A}"
   fi
 }
+

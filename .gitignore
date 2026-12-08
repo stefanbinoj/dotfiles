@@ -11,12 +11,16 @@ node_modules
 
 **/sessions
 
-**/auth.json
 
 **/models.json
 **/mcp-cache.json
 **/git/
+
 pi/.pi/agent/models-store.json
+pi/.pi/agent/sessions/*
+pi/.pi/agent/crashes.json
+pi/.pi/agent/auth.json
+pi/.pi/agent/.env
 
 
 **/bin/*
