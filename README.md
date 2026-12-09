@@ -23,7 +23,8 @@ dotfiles/
 ├── nvim/        # Neovim (see nvim/.config/nvim/README.md)
 ├── packages/    # Homebrew bundle
 ├── pi/          # pi coding agent
-├── raycast/     # Raycast settings
+├── raycast/     # Raycast settings (import, not stowed)
+├── scripts/     # standalone scripts (not a stow package, run directly)
 ├── shell/       # zsh + vimrc
 ├── ssh/         # SSH client config
 ├── tmux/        # tmux + tmux-sessionizer + project session layout
@@ -55,6 +56,193 @@ Useful flags:
 | `--adopt` | Move conflicting existing files into the repo, then symlink |
 | `--simulate` / `-n` | Dry run; show what would happen |
 | `--delete` | Remove symlinks for a package |
+| `--no-folding` | Symlink individual files, never whole directories (see [Folding](#folding-directory-vs-file-symlinks)) |
+| `--verbose` / `-v` | Print every link created or removed |
+
+## Managing packages with stow
+
+> Written for humans **and coding agents**. Follow it step by step when adding or syncing a package.
+
+### How stow maps files
+
+Each top-level folder is a **package**. Inside a package, the folders match the path relative to `$HOME`. `stow` creates symlinks from `$HOME` to the files in the repo:
+
+```
+dotfiles/nvim/.config/nvim/init.lua   →   ~/.config/nvim/init.lua
+dotfiles/tmux/.tmux.conf              →   ~/.tmux.conf
+dotfiles/lazygit/Library/Application Support/lazygit/config.yml
+                                      →   ~/Library/Application Support/lazygit/config.yml
+```
+
+Rule: **path inside the package = path under `~`.** The package name (`nvim`, `tmux`) is only a label and never appears in `$HOME`.
+
+Always run stow from the repo root with an explicit target, or pass `-d`:
+
+```sh
+cd ~/dotfiles && stow -t ~ <package>
+stow -d ~/dotfiles -t ~ <package>     # from anywhere
+```
+
+### Add a new package (local config → repo)
+
+Example: move `~/.config/btop/btop.conf` into the repo.
+
+```sh
+cd ~/dotfiles
+
+# 1. Create the package, mirroring the path under $HOME
+mkdir -p btop/.config/btop
+
+# 2. Move the real file(s) into the repo (the originals leave $HOME)
+mv ~/.config/btop/btop.conf btop/.config/btop/
+
+# 3. Dry run, then link
+stow -n -v -t ~ btop
+stow -v -t ~ btop
+
+# 4. Verify: the file in $HOME is now a symlink into ~/dotfiles
+ls -la ~/.config/btop/
+```
+
+Shortcut with `--adopt`: create the same folder structure with an empty file of the same name, then run `stow --adopt -t ~ btop`. Stow moves the existing file from `$HOME` into the repo, overwriting the placeholder, and links it. **`--adopt` overwrites repo files with the local versions.** Run `git diff` afterwards, and `git checkout -- <file>` for anything you meant to keep from the repo.
+
+A file in the home directory itself (for example `~/.wgetrc`) goes at the package root: `wget/.wgetrc`.
+
+### Add a root dot-directory (`~/.claude`, `~/.agents`, …)
+
+App directories in `$HOME` mix **config** (worth tracking) with **runtime data** (sessions, history, caches, credentials) that must never be committed. Rules:
+
+1. **Track only the config files.** Never move the whole directory.
+2. **Always use `--no-folding`** for these packages. Otherwise stow may replace `~/.claude` with a single symlink, and everything the app writes later (sessions, tokens) lands inside the repo.
+3. **Add a `.gitignore` entry** for every runtime path, as a safety net.
+
+Example: `~/.claude` (Claude Code):
+
+```sh
+cd ~/dotfiles
+mkdir -p claude/.claude
+
+# Config only — pick what applies
+mv ~/.claude/settings.json      claude/.claude/
+mv ~/.claude/keybindings.json   claude/.claude/
+mv ~/.claude/CLAUDE.md          claude/.claude/    # if present
+mv ~/.claude/skills             claude/.claude/    # your own skills
+# never: projects/ sessions/ history.jsonl file-history/ shell-snapshots/
+#        session-env/ paste-cache/ cache/ state/ telemetry/ backups/ downloads/
+#        plugins/ (installed plugin code) .credentials.json
+
+stow -n -v --no-folding -t ~ claude
+stow -v --no-folding -t ~ claude
+```
+
+Example: `~/.agents` (shared agent skills and `AGENTS.md`):
+
+```sh
+# ~/.agents already contains its own .git. Decide first:
+#   either keep it as its own repo (don't stow it), or remove ~/.agents/.git
+#   so the files can be tracked here. A nested .git would make git treat the
+#   folder as an embedded repo instead of tracking its files.
+mkdir -p agents/.agents
+mv ~/.agents/AGENTS.md agents/.agents/
+mv ~/.agents/skills    agents/.agents/
+stow -v --no-folding -t ~ agents
+```
+
+Add the runtime paths to `.gitignore`:
+
+```gitignore
+claude/.claude/projects/
+claude/.claude/sessions/
+claude/.claude/history.jsonl
+claude/.claude/.credentials.json
+```
+
+`pi/` is an existing example of the same pattern. It tracks `settings.json`, `extensions/` and `prompts/`, and `.gitignore` excludes `auth.json`, `sessions/`, `models-store.json` and so on.
+
+### Folding (directory vs. file symlinks)
+
+If a target directory doesn't exist yet, stow links **the whole directory** instead of each file ("tree folding"):
+
+```
+~/.config/nvim -> ../dotfiles/nvim/.config/nvim     # folded: one directory link
+~/.pi          -> dotfiles/pi/.pi                    # folded: the app writes into the repo
+```
+
+- **Folded** is fine for config-only directories (nvim, ghostty, zed). New files added in the repo show up immediately.
+- **Not folded** (`--no-folding`) is required when the app also writes runtime data into that directory. `~/.pi` is folded today, so its sessions and auth live in `pi/.pi/` and only `.gitignore` keeps them out of git.
+- To switch a package to unfolded: `stow -D -t ~ pkg && stow --no-folding -t ~ pkg`.
+
+### Apps that replace symlinks
+
+Some apps overwrite their config with a regular file (atomic save), which breaks the link. **Karabiner-Elements** is one, and it also keeps two variants (`karabiner.json`, `karabiner-mac-mini.json`). It is **not stowed**. Copy the right file into place instead:
+
+```sh
+cp ~/dotfiles/karabiner/.config/karabiner/karabiner.json          ~/.config/karabiner/karabiner.json   # MacBook
+cp ~/dotfiles/karabiner/.config/karabiner/karabiner-mac-mini.json ~/.config/karabiner/karabiner.json   # Mac mini
+```
+
+After changing settings in the Karabiner UI, copy the file back the other way before committing. Raycast (`raycast.rayconfig`) also works by export/import, not stow.
+
+### Sync repo → local system
+
+**New machine:**
+
+```sh
+xcode-select --install
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+brew install stow git
+git clone <repo> ~/dotfiles && cd ~/dotfiles
+brew bundle --file=packages/bundle
+
+# Dry-run every stowable package first, then link
+for pkg in aerospace ghostty git lazydocker lazygit nvim pi shell ssh tmux zed; do
+  stow -n -v -t ~ "$pkg"
+done
+for pkg in aerospace ghostty git lazydocker lazygit nvim pi shell ssh tmux zed; do
+  stow -v -t ~ "$pkg"
+done
+
+# Not stowed: copy Karabiner, import Raycast (see above)
+```
+
+Before stowing onto a machine that already has config, compare the files first. Example: `diff ~/.ssh/config ssh/.ssh/config`. On the current MacBook, `ssh`, `lazygit` and `lazydocker` exist as regular files that differ from the repo, so they aren't linked yet.
+
+If stow reports `existing target is neither a link nor a directory`, a real file is in the way. Either back it up (`mv ~/.zshrc ~/.zshrc.bak`) and run stow again, or use `--adopt` and then `git checkout -- .` to keep the repo versions.
+
+**Existing machine, after `git pull`:**
+
+| Change pulled | What to do |
+| --- | --- |
+| Edited existing files | Nothing. The symlinks already point to the new content. |
+| New files in a **folded** package dir | Nothing. They appear automatically. |
+| New files in an **unfolded** package | `stow -R -t ~ <pkg>` |
+| New package | `stow -t ~ <pkg>` |
+| Files deleted or moved in the repo | `stow -R -t ~ <pkg>`, then check for broken links (below) |
+| Karabiner changes | Copy the file again (see above) |
+
+Find broken symlinks left behind after removing files:
+
+```sh
+find ~ ~/.config ~/.local/bin -maxdepth 2 -type l ! -exec test -e {} \; -print
+```
+
+### Remove a package
+
+```sh
+stow -D -t ~ <pkg>              # removes the symlinks only; repo files stay
+# to return the files to $HOME as real files:
+cp -R <pkg>/. ~/                # then delete the package folder if you no longer want it tracked
+```
+
+### Checklist for adding a package
+
+- [ ] Package folder mirrors the path under `$HOME`
+- [ ] Only config is tracked. Secrets and runtime data are moved out or listed in `.gitignore`
+- [ ] `stow -n -v` dry run is clean
+- [ ] `--no-folding` used if the app writes runtime files into that directory
+- [ ] `ls -la` confirms the files in `$HOME` are symlinks into `~/dotfiles`
+- [ ] `git status` shows no secrets, sessions or caches
+- [ ] Added to the **Layout** tree and the **Tools** section of this README
 
 ## Screenshots
 
@@ -126,10 +314,11 @@ Global git configuration with a work-specific overlay.
 
 Configs: [`karabiner.json`](karabiner/.config/karabiner/karabiner.json), [`karabiner-mac-mini.json`](karabiner/.config/karabiner/karabiner-mac-mini.json)
 
-Complex key modifications on macOS.
+Complex key modifications on macOS. Copied into place, not stowed (see [Apps that replace symlinks](#apps-that-replace-symlinks)).
 
-- Caps Lock remapped to a hyper key (Ctrl+Opt+Cmd+Shift)
-- Separate profile for the Mac Mini with a different keyboard layout
+- Caps Lock: Control when held, Escape when tapped
+- Left Control + `h`/`j`/`k`/`l` → arrow keys, except in Raycast, VS Code, Zed, Cursor, cmux and terminals (Ghostty, Terminal, iTerm2, kitty, Alacritty, WezTerm, Warp, Hyper, Tabby, Rex), so Vim's Ctrl keys still work there
+- `karabiner-mac-mini.json` (Mac mini keyboard) adds Esc → backtick/tilde and Right Control → Right Option
 
 ### Lazydocker
 
