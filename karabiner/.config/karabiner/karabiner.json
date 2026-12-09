@@ -4,7 +4,7 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "Change left_control+hjkl to arrow keys (except Raycast, VSCode, Zed, Cursor, cmux, Ghostty, Terminal)",
+                        "description": "Change left_control+hjkl to arrow keys (except Raycast, VSCode, Zed, Cursor, cmux and terminals: Ghostty, Terminal, iTerm2, kitty, Alacritty, WezTerm, Warp, Hyper, Tabby, Rex)",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -14,7 +14,17 @@
                                             "^com\\.microsoft\\.VSCode$",
                                             "^dev\\.zed\\.Zed$",
                                             "^com\\.cursor\\.Cursor$",
-                                            "^com\\.cmux\\.cmux$"
+                                            "^com\\.cmux\\.cmux$",
+                                            "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.apple\\.Terminal$",
+                                            "^com\\.googlecode\\.iterm2$",
+                                            "^net\\.kovidgoyal\\.kitty$",
+                                            "^org\\.alacritty$",
+                                            "^com\\.github\\.wez\\.wezterm$",
+                                            "^dev\\.warp\\.Warp",
+                                            "^co\\.zeit\\.hyper$",
+                                            "^org\\.tabby$",
+                                            "[Ss]uperlogical"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -37,7 +47,17 @@
                                             "^com\\.microsoft\\.VSCode$",
                                             "^dev\\.zed\\.Zed$",
                                             "^com\\.cursor\\.Cursor$",
-                                            "^com\\.cmux\\.cmux$"
+                                            "^com\\.cmux\\.cmux$",
+                                            "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.apple\\.Terminal$",
+                                            "^com\\.googlecode\\.iterm2$",
+                                            "^net\\.kovidgoyal\\.kitty$",
+                                            "^org\\.alacritty$",
+                                            "^com\\.github\\.wez\\.wezterm$",
+                                            "^dev\\.warp\\.Warp",
+                                            "^co\\.zeit\\.hyper$",
+                                            "^org\\.tabby$",
+                                            "[Ss]uperlogical"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -60,7 +80,17 @@
                                             "^com\\.microsoft\\.VSCode$",
                                             "^dev\\.zed\\.Zed$",
                                             "^com\\.cursor\\.Cursor$",
-                                            "^com\\.cmux\\.cmux$"
+                                            "^com\\.cmux\\.cmux$",
+                                            "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.apple\\.Terminal$",
+                                            "^com\\.googlecode\\.iterm2$",
+                                            "^net\\.kovidgoyal\\.kitty$",
+                                            "^org\\.alacritty$",
+                                            "^com\\.github\\.wez\\.wezterm$",
+                                            "^dev\\.warp\\.Warp",
+                                            "^co\\.zeit\\.hyper$",
+                                            "^org\\.tabby$",
+                                            "[Ss]uperlogical"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -83,7 +113,17 @@
                                             "^com\\.microsoft\\.VSCode$",
                                             "^dev\\.zed\\.Zed$",
                                             "^com\\.cursor\\.Cursor$",
-                                            "^com\\.cmux\\.cmux$"
+                                            "^com\\.cmux\\.cmux$",
+                                            "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.apple\\.Terminal$",
+                                            "^com\\.googlecode\\.iterm2$",
+                                            "^net\\.kovidgoyal\\.kitty$",
+                                            "^org\\.alacritty$",
+                                            "^com\\.github\\.wez\\.wezterm$",
+                                            "^dev\\.warp\\.Warp",
+                                            "^co\\.zeit\\.hyper$",
+                                            "^org\\.tabby$",
+                                            "[Ss]uperlogical"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }

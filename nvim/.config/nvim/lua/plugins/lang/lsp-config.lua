@@ -22,10 +22,12 @@ return {
 		"neovim/nvim-lspconfig",
 		lazy = false,
 		config = function()
-			local capabilities = require("cmp_nvim_lsp").default_capabilities()
+			-- Tell every LSP server that nvim-cmp supports snippets, auto-imports, etc.
+			vim.lsp.config("*", {
+				capabilities = require("cmp_nvim_lsp").default_capabilities(),
+			})
 
 			vim.lsp.config("vtsls", {
-				capabilities = capabilities,
 				settings = {
 					vtsls = {
 						autoUseWorkspaceTsdk = true,
@@ -49,8 +51,6 @@ return {
 					},
 				},
 			})
-
-			vim.lsp.config("lua_ls", { capabilities = capabilities })
 
 			local mason_lspconfig = require("mason-lspconfig")
 			for _, server in ipairs(mason_lspconfig.get_installed_servers()) do

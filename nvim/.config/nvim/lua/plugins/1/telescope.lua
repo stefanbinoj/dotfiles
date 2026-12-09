@@ -20,9 +20,13 @@ return {
 						"--smart-case",
 						"--hidden",
 						"-g",
-						"!node_modules/*",
+						"!**/node_modules/**",
 						"-g",
-						"!.git/*",
+						"!**/.git/**",
+						"-g",
+						"!**/.agent/**",
+						"-g",
+						"!**/.claude/**",
 					},
 				},
 				pickers = {
@@ -33,8 +37,8 @@ return {
 							"-c",
 							[[
 (
-  rg --files --ignore --hidden -g '!node_modules/*' -g '!.git/*'
-  rg --files --no-ignore --hidden -g '.env*' -g '.gitignore'
+  rg --files --ignore --hidden -g '!**/node_modules/**' -g '!**/.git/**' -g '!**/.agent/**' -g '!**/.claude/**'
+  rg --files --no-ignore --hidden -g '.env*' -g '.gitignore' -g '!**/.agent/**' -g '!**/.claude/**'
 ) | sort -u
 ]],
 						},
