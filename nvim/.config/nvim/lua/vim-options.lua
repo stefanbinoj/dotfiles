@@ -86,3 +86,6 @@ vim.opt.guicursor = {
 	"r-cr:hor20", -- Replace and command-line replace: horizontal
 	"o:hor50", -- Operator-pending: thicker horizontal line
 }
+
+-- Jumplist works like browser history: jumping after going back drops the "forward" entries
+vim.opt.jumpoptions = "stack,clean"
