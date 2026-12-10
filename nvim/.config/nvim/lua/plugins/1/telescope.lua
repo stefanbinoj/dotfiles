@@ -24,7 +24,7 @@ return {
 						"-g",
 						"!**/.git/**",
 						"-g",
-						"!**/.agent/**",
+						"!**/.agents/**",
 						"-g",
 						"!**/.claude/**",
 					},
@@ -37,8 +37,8 @@ return {
 							"-c",
 							[[
 (
-  rg --files --ignore --hidden -g '!**/node_modules/**' -g '!**/.git/**' -g '!**/.agent/**' -g '!**/.claude/**'
-  rg --files --no-ignore --hidden -g '.env*' -g '.gitignore' -g '!**/.agent/**' -g '!**/.claude/**'
+  rg --files --ignore --hidden -g '!**/node_modules/**' -g '!**/.git/**' -g '!**/.agents/**' -g '!**/.claude/**'
+  rg --files --no-ignore --hidden -g '.env*' -g '.gitignore' -g '!**/.agents/**' -g '!**/.claude/**'
 ) | sort -u
 ]],
 						},
