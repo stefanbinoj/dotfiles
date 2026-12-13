@@ -15,6 +15,18 @@ return {
 			add_blank_line_at_top = true,
 			event_handlers = {
 				{
+					-- Forget the cursor line saved when the tree was last closed, so
+					-- `reveal` lands on the current file instead of the old position.
+					event = "neo_tree_window_before_open",
+					handler = function(args)
+						local ok, state = pcall(require("neo-tree.sources.manager").get_state, args.source, args.tabid)
+						if ok and state and state.position then
+							state.position.topline = nil
+							state.position.lnum = nil
+						end
+					end,
+				},
+				{
 					event = "neo_tree_window_after_open",
 					handler = function(args)
 						-- The 'wo' stands for 'window option', making this setting
