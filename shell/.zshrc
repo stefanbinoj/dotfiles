@@ -66,3 +66,5 @@ tmx() {
   fi
 }
 
+# Added by Antigravity CLI installer
+export PATH="/Users/stefanbinoj/.local/bin:$PATH"
