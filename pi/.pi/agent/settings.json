@@ -1,9 +1,12 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "openai-codex",
   "defaultThinkingLevel": "medium",
   "theme": "github-dark-default",
-  "packages": ["npm:pi-powerline", "npm:@plannotator/pi-extension"],
+  "packages": [
+    "npm:pi-powerline",
+    "npm:@plannotator/pi-extension"
+  ],
   "hideThinkingBlock": false,
   "hideToolOutput": true,
   "powerline": true,
@@ -51,6 +54,7 @@
   },
   "fullscreenExitOutput": "resume-hint",
   "fullscreenScrollbar": "auto",
-  "defaultTools": ["+codemode"]
+  "defaultTools": [
+    "+codemode"
+  ]
 }
-
