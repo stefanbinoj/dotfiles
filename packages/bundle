@@ -31,12 +31,12 @@ brew "lazydocker"
 brew "lazygit"
 brew "mise"
 brew "mole"
-brew "neovim"
+brew "neovim" # >= 0.12 (required by nvim-treesitter)
 brew "ripgrep"
 brew "stow"
 brew "tmux", args: ["HEAD"] # tmux >= 3.7 (progressbar terminal feature)
 brew "tree"
-brew "tree-sitter-cli"
+brew "tree-sitter-cli" # >= 0.26.1 (builds nvim-treesitter parsers)
 brew "wget"
 brew "terraform"
 brew "zoxide"

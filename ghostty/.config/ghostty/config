@@ -1,4 +1,4 @@
-theme = Github Dark Dimmed
+theme = GitHub Dark Dimmed
 split-divider-color = "#6e7681"
 unfocused-split-opacity = 0.8
 window-colorspace = "display-p3"
@@ -13,12 +13,16 @@ cursor-style-blink = false
 shell-integration-features = "no-cursor"
 
 window-padding-x = 16
-window-padding-y = 0
+window-padding-y = 10
 
 mouse-scroll-multiplier = 0.8
 confirm-close-surface = false
 term = xterm-256color
-progress-style = true
 
+# Linux only
+gtk-titlebar = false
+window-show-tab-bar = never
+
+# Mac only
 macos-titlebar-proxy-icon = "hidden"
 macos-titlebar-style = tabs
