@@ -24,6 +24,7 @@ dotfiles/
 ├── packages/    # Homebrew bundle
 ├── pi/          # pi coding agent
 ├── raycast/     # Raycast settings (import, not stowed)
+├── rex/         # Rex terminal multiplexer keybindings
 ├── scripts/     # standalone scripts (not a stow package, run directly)
 ├── shell/       # zsh + vimrc
 ├── ssh/         # SSH client config
@@ -195,10 +196,10 @@ git clone <repo> ~/dotfiles && cd ~/dotfiles
 brew bundle --file=packages/bundle
 
 # Dry-run every stowable package first, then link
-for pkg in aerospace ghostty git lazydocker lazygit nvim pi shell ssh tmux zed; do
+for pkg in aerospace ghostty git lazydocker lazygit nvim pi rex shell ssh tmux zed; do
   stow -n -v -t ~ "$pkg"
 done
-for pkg in aerospace ghostty git lazydocker lazygit nvim pi shell ssh tmux zed; do
+for pkg in aerospace ghostty git lazydocker lazygit nvim pi rex shell ssh tmux zed; do
   stow -v -t ~ "$pkg"
 done
 
