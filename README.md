@@ -27,7 +27,7 @@ dotfiles/
 ├── scripts/     # standalone scripts (not a stow package, run directly)
 ├── shell/       # zsh + vimrc
 ├── ssh/         # SSH client config
-├── tmux/        # tmux + tmux-sessionizer + project session layout
+├── tmux/        # tmux
 └── zed/         # Zed editor
 ```
 
@@ -371,14 +371,11 @@ zsh shell setup.
 
 ### tmux
 
-Configs: [`.tmux.conf`](tmux/.tmux.conf), [`tmux-sessionizer`](tmux/.local/bin/tmux-sessionizer), [`tmux-sessionizer.conf`](tmux/.config/tmux-sessionizer/tmux-sessionizer.conf), [`.tmux-sessionizer` layout hook](tmux/.tmux-sessionizer)
+Config: [`.tmux.conf`](tmux/.tmux.conf)
 
-Terminal multiplexer and fuzzy project/session picker.
+Terminal multiplexer.
 
 - Vi-style pane navigation (`hjkl`) and arrow-key resizing
-- `prefix + s` opens ThePrimeagen's `tmux-sessionizer` in a popup
-- Picker searches `~/Developer` up to two directory levels deep and `~/dotfiles`
-- Newly created project sessions open with a 60/40 left/right layout: terminal on the left, Neovim upper-right, OpenCode lower-right
 - Clipboard integration via `xclip` in copy-mode
 
 ### Zed

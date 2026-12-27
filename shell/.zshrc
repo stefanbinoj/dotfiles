@@ -56,15 +56,3 @@ alias vi=nvim
 alias lg=lazygit
 alias ld=lazydocker
 alias cat=bat
-
-# tmx .
-tmx() {
-  if (( $# == 0 )); then
-    "$HOME/.local/bin/tmux-sessionizer"
-  else
-    TMUX_SESSION_NAME="${1:A}" "$HOME/.local/bin/tmux-sessionizer" "${1:A}"
-  fi
-}
-
-# Added by Antigravity CLI installer
-export PATH="/Users/stefanbinoj/.local/bin:$PATH"
